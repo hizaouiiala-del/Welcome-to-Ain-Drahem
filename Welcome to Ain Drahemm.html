@@ -1,0 +1,2609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to Ain Drahem</title>
+<style>
+  :root {
+    --forest-dark: #0f3d2e;
+    --forest: #165641;
+    --emerald: #1e7a5c;
+    --terracotta: #b84a39;
+    --terracotta-dark: #963627;
+    --bg: #f4f7f5;
+    --card: #ffffff;
+    --text: #18221e;
+    --muted: #5c6d66;
+    --border: #dce5e0;
+    --chip-bg: #eef4f0;
+    --shadow: 0 6px 20px rgba(15, 61, 46, 0.08);
+    --radius: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Naskh Arabic", "Cairo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 88px;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--forest-dark), var(--forest));
+    color: #fff;
+    padding: 18px 16px 22px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .header-top {
+    max-width: 980px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .brand p {
+    font-size: 0.85rem;
+    color: #d8ece3;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .lang-switcher {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .lang-btn {
+    background: transparent;
+    color: #e8f5ee;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s;
+  }
+
+  .lang-btn.active {
+    background: #fff;
+    color: var(--forest-dark);
+  }
+
+  .weather-pill {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .btn-gps-plan {
+    background: var(--terracotta);
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-gps-plan:hover {
+    background: var(--terracotta-dark);
+    transform: translateY(-1px);
+  }
+
+  /* Location / GPS Bar */
+  .location-panel {
+    max-width: 980px;
+    margin: 0 auto 14px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+
+  .location-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .location-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+
+  .status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #4ade80;
+    flex-shrink: 0;
+  }
+
+  .status-dot.warn {
+    background: #fbbf24;
+  }
+
+  .location-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-light {
+    background: #fff;
+    color: var(--forest-dark);
+    border: none;
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-outline-light {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .manual-origin-box {
+    display: none;
+    background: #fff;
+    color: var(--text);
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 8px;
+  }
+
+  .manual-origin-box.active {
+    display: block;
+  }
+
+  .preset-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .preset-chip {
+    background: var(--chip-bg);
+    color: var(--forest-dark);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .preset-chip:hover {
+    background: #dcebe3;
+  }
+
+  .custom-origin-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .custom-origin-row input {
+    flex: 1;
+    min-width: 180px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.85rem;
+  }
+
+  /* Search */
+  .search-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 12px 42px 12px 42px;
+    border-radius: 14px;
+    border: none;
+    font-size: 0.95rem;
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  html[dir="rtl"] .search-icon {
+    right: 14px;
+    left: auto;
+  }
+
+  html[dir="ltr"] .search-icon {
+    left: 14px;
+    right: auto;
+  }
+
+  .search-icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    pointer-events: none;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 980px;
+    margin: 18px auto 0;
+    padding: 0 14px;
+  }
+
+  /* Filters Card */
+  .filters-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .filter-group {
+    margin-bottom: 10px;
+  }
+
+  .filter-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .filter-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .chips-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  .filter-chip {
+    background: var(--chip-bg);
+    color: var(--text);
+    border: 1px solid transparent;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s;
+  }
+
+  .filter-chip.active {
+    background: var(--forest);
+    color: #fff;
+  }
+
+  .filter-chip.budget.active {
+    background: var(--terracotta);
+    color: #fff;
+  }
+
+  /* Section Header */
+  .section-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .section-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--forest-dark);
+  }
+
+  .count-badge {
+    background: #e1efe8;
+    color: var(--forest-dark);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .btn-sort {
+    background: #fff;
+    color: var(--forest-dark);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-sort.active {
+    background: var(--emerald);
+    color: #fff;
+    border-color: var(--emerald);
+  }
+
+  /* Places Grid */
+  .places-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+    gap: 14px;
+  }
+
+  .place-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+
+  .place-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 61, 46, 0.12);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .place-emoji-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .place-emoji {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--chip-bg);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .place-name {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .place-cat {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .btn-fav {
+    background: #f8f9fa;
+    border: 1px solid var(--border);
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 1.05rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .btn-fav.saved {
+    background: #fff0ee;
+    border-color: #f3c4bd;
+    color: var(--terracotta);
+  }
+
+  .place-desc {
+    font-size: 0.88rem;
+    color: #374640;
+    margin-bottom: 10px;
+  }
+
+  .meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .meta-tag {
+    background: var(--chip-bg);
+    color: var(--forest-dark);
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+
+  .meta-tag.budget-tag {
+    background: #fdf1ef;
+    color: var(--terracotta-dark);
+  }
+
+  .distance-bar {
+    background: #f0f7f4;
+    border: 1px dashed #b6d4c6;
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 0.8rem;
+    color: var(--forest-dark);
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .btn-details {
+    background: var(--chip-bg);
+    color: var(--forest-dark);
+    border: none;
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-route {
+    background: var(--forest);
+    color: #fff;
+    border: none;
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .btn-route:hover {
+    background: var(--forest-dark);
+  }
+
+  /* Map & Itinerary & Favorites Views */
+  .view-section {
+    display: none;
+  }
+
+  .view-section.active {
+    display: block;
+  }
+
+  .panel-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .map-frame-box {
+    width: 100%;
+    height: 320px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 12px 0;
+    background: #e6efea;
+  }
+
+  .map-frame-box iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .itinerary-stop {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 10px;
+    background: #fafcfb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .stop-period {
+    display: inline-block;
+    background: var(--forest);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .summary-box {
+    background: var(--chip-bg);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .summary-box strong {
+    display: block;
+    font-size: 1.05rem;
+    color: var(--forest-dark);
+  }
+
+  .summary-box span {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .btn-primary {
+    background: var(--forest);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-terracotta {
+    background: var(--terracotta);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-secondary {
+    background: var(--chip-bg);
+    color: var(--forest-dark);
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 26, 21, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 200;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: #fff;
+    border-radius: 20px;
+    max-width: 540px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .modal-close {
+    background: var(--chip-bg);
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  .tip-box {
+    background: #fff8eb;
+    border-right: 4px solid #e09f24;
+    border-left: 4px solid transparent;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    color: #5a3e06;
+    margin: 12px 0;
+  }
+
+  html[dir="ltr"] .tip-box {
+    border-right: none;
+    border-left: 4px solid #e09f24;
+  }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 8px 6px;
+    z-index: 100;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+  }
+
+  .nav-btn {
+    background: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    position: relative;
+    padding: 4px;
+  }
+
+  .nav-btn.active {
+    color: var(--forest);
+  }
+
+  .nav-badge {
+    position: absolute;
+    top: 0;
+    right: 22%;
+    background: var(--terracotta);
+    color: #fff;
+    font-size: 0.68rem;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+  }
+
+  html[dir="ltr"] .nav-badge {
+    right: auto;
+    left: 22%;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 76px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--forest-dark);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s;
+    z-index: 300;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-logo">🌲</div>
+      <div>
+        <h1 id="appTitle">Welcome to Ain Drahem</h1>
+        <p id="appSubtitle">دليل الجولات، المطاعم، الفنادق، المسارات وGPS في أعالي خمير</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="ar">العربية</button>
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="fr">Français</button>
+      </div>
+      <span class="weather-pill" id="weatherPill">🌦️ عين دراهم: 14°C • نسيم جبلي</span>
+      <button type="button" class="btn-gps-plan" id="quickItineraryBtn">✨ خطة اليوم</button>
+    </div>
+  </div>
+
+  <div class="location-panel">
+    <div class="location-status-row">
+      <div class="location-info">
+        <span class="status-dot" id="originDot"></span>
+        <span id="originText">نقطة الانطلاق: وسط مدينة عين دراهم (36.7775, 8.6865)</span>
+      </div>
+      <div class="location-controls">
+        <button type="button" class="btn-light" id="toggleOriginBoxBtn">📍 تغيير نقطة الانطلاق</button>
+        <button type="button" class="btn-outline-light" id="tryGpsBtn">🛰️ تحديد موقعي (GPS)</button>
+      </div>
+    </div>
+
+    <div class="manual-origin-box" id="manualOriginBox">
+      <div class="preset-chips" id="presetChips">
+        <button type="button" class="preset-chip" data-preset="center">وسط عين دراهم</button>
+        <button type="button" class="preset-chip" data-preset="louage">محطة اللواج (عين دراهم)</button>
+        <button type="button" class="preset-chip" data-preset="forestGate">مدخل الغابة</button>
+        <button type="button" class="preset-chip" data-preset="tunis">تونس (باب سعدون)</button>
+        <button type="button" class="preset-chip" data-preset="nabeul">نابل</button>
+      </div>
+      <div class="custom-origin-row">
+        <input type="text" id="customOriginInput" placeholder="اكتب اسم مدينة (مثال: طبرقة، جندوبة) أو إحداثيات مثل 36.7775, 8.6865">
+        <button type="button" class="btn-primary" id="saveCustomOriginBtn">حفظ النقطة</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="search" id="searchInput" class="search-input" placeholder="ابحث عن مكان أو مطعم أو فندق (مثال: La Fougère، La Forêt، Cigale، بني مطير...)">
+  </div>
+</header>
+
+<main class="container">
+  <!-- VIEW 1: EXPLORE -->
+  <section id="view-explore" class="view-section active">
+    <div class="filters-card">
+      <div class="filter-group">
+        <span class="filter-label" id="moodFilterLabel">حسب المزاج والتجربة:</span>
+        <div class="chips-row" id="moodFilters">
+          <button type="button" class="filter-chip active" data-mood="all">الكل ✨</button>
+          <button type="button" class="filter-chip" data-mood="hotels">فنادق وإقامة 🏨</button>
+          <button type="button" class="filter-chip" data-mood="nature">طبيعة ومغامرة 🌲</button>
+          <button type="button" class="filter-chip" data-mood="calm">استرخاء وهدوء ☕</button>
+          <button type="button" class="filter-chip" data-mood="food">أكل ومقاهي 🍽️</button>
+          <button type="button" class="filter-chip" data-mood="culture">ثقافة وتراث 🏛️</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label" id="budgetFilterLabel">حسب الميزانية:</span>
+        <div class="chips-row" id="budgetFilters">
+          <button type="button" class="filter-chip budget active" data-budget="all">الكل</button>
+          <button type="button" class="filter-chip budget" data-budget="free">مجاني 🆓</button>
+          <button type="button" class="filter-chip budget" data-budget="budget">اقتصادي</button>
+          <button type="button" class="filter-chip budget" data-budget="mid">متوسط</button>
+          <button type="button" class="filter-chip budget" data-budget="luxury">فاخر</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-bar">
+      <div class="section-title-wrap">
+        <h2 class="section-title" id="exploreSectionTitle">وجهات وفنادق عين دراهم</h2>
+        <span class="count-badge" id="placesCountBadge">19 وجهة</span>
+      </div>
+      <button type="button" class="btn-sort" id="sortNearestBtn">📍 ترتيب حسب الأقرب لموقعي</button>
+    </div>
+
+    <div class="places-grid" id="placesGrid"></div>
+  </section>
+
+  <!-- VIEW 2: MAP -->
+  <section id="view-map" class="view-section">
+    <div class="panel-card">
+      <h2 class="section-title" id="mapSectionTitle">🗺️ خريطة وجهات وفنادق عين دراهم</h2>
+      <p id="mapSectionDesc" style="color:var(--muted); font-size:0.88rem; margin-top:4px;">اختر أي وجهة أو فندق لعرض موقعه على الخريطة أو بدء الملاحة مباشرة عبر Google Maps.</p>
+
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <select id="mapPlaceSelect" style="flex:1; min-width:200px; padding:9px 12px; border-radius:10px; border:1px solid var(--border); font-size:0.9rem;"></select>
+        <a id="mapDirectRouteLink" href="#" target="_blank" rel="noopener" class="btn-terracotta">🧭 المسار في Google Maps</a>
+      </div>
+
+      <div class="map-frame-box">
+        <iframe id="mapIframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <div id="mapQuickList" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:8px;"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: ITINERARY -->
+  <section id="view-itinerary" class="view-section">
+    <div class="panel-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+        <div>
+          <h2 class="section-title" id="itinSectionTitle">🧭 خط سيرك اليومي في عين دراهم</h2>
+          <p id="itinSectionDesc" style="color:var(--muted); font-size:0.86rem;">برنامج منسق من 3 محطات (صباح، ظهيرة، مساء) مع إمكانية تبديل أي محطة.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" id="shuffleItineraryBtn">🔄 توليد برنامج جديد</button>
+          <a id="fullRouteMapsBtn" href="#" target="_blank" rel="noopener" class="btn-terracotta">🗺️ فتح المسار الكامل</a>
+        </div>
+      </div>
+
+      <div class="summary-strip">
+        <div class="summary-box">
+          <strong id="itinStopsCount">3 محطات</strong>
+          <span id="itinStopsLabel">البرنامج اليومي</span>
+        </div>
+        <div class="summary-box">
+          <strong id="itinTotalDist">-- كم</strong>
+          <span id="itinDistLabel">إجمالي المسافة من انطلاقك</span>
+        </div>
+        <div class="summary-box">
+          <strong id="itinEstCost">-- د.ت</strong>
+          <span id="itinCostLabel">تقدير الميزانية</span>
+        </div>
+      </div>
+
+      <div id="itineraryContainer"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: FAVORITES -->
+  <section id="view-favorites" class="view-section">
+    <div class="panel-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+        <div>
+          <h2 class="section-title" id="favSectionTitle">❤️ الوجهات المفضلة</h2>
+          <p id="favSectionDesc" style="color:var(--muted); font-size:0.86rem;">الأماكن والفنادق التي حفظتها للعودة إليها في رحلتك القادمة.</p>
+        </div>
+        <button type="button" class="btn-secondary" id="clearFavsBtn">🗑️ تفريغ القائمة</button>
+      </div>
+      <div class="places-grid" id="favoritesGrid"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Details Modal -->
+<div class="modal-backdrop" id="detailsModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modalTitle" style="font-size:1.15rem; font-weight:800; color:var(--forest-dark);"></h3>
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav">
+  <button type="button" class="nav-btn active" data-view="explore">
+    <span>🌲</span>
+    <span id="navExploreLabel">استكشف</span>
+  </button>
+  <button type="button" class="nav-btn" data-view="map">
+    <span>🗺️</span>
+    <span id="navMapLabel">الخريطة</span>
+  </button>
+  <button type="button" class="nav-btn" data-view="itinerary">
+    <span>🧭</span>
+    <span id="navItinLabel">خط سيرك</span>
+    <span class="nav-badge" id="itinBadge">3</span>
+  </button>
+  <button type="button" class="nav-btn" data-view="favorites">
+    <span>❤️</span>
+    <span id="navFavLabel">المفضلة</span>
+    <span class="nav-badge" id="favBadge">0</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PRESET_LOCATIONS = {
+  center: { lat: 36.7775, lng: 8.6865, label: { ar: "وسط مدينة عين دراهم", en: "Ain Drahem City Center", fr: "Centre-ville d'Aïn Draham" } },
+  louage: { lat: 36.7792, lng: 8.6881, label: { ar: "محطة اللواج بعين دراهم", en: "Ain Drahem Louage Station", fr: "Station de louage d'Aïn Draham" } },
+  forestGate: { lat: 36.7845, lng: 8.6950, label: { ar: "مدخل عين دراهم (الغابة)", en: "Ain Drahem Forest Entrance", fr: "Entrée de la forêt d'Aïn Draham" } },
+  tunis: { lat: 36.8065, lng: 10.1658, label: { ar: "باب سعدون / تونس العاصمة", en: "Bab Saadoun / Tunis", fr: "Bab Saadoun / Tunis" } },
+  nabeul: { lat: 36.4561, lng: 10.7376, label: { ar: "نابل", en: "Nabeul", fr: "Nabeul" } }
+};
+
+const CITY_PRESETS = {
+  "تونس": { lat: 36.8065, lng: 10.1815, label: { ar: "تونس العاصمة", en: "Tunis", fr: "Tunis" } },
+  "tunis": { lat: 36.8065, lng: 10.1815, label: { ar: "تونس العاصمة", en: "Tunis", fr: "Tunis" } },
+  "باب سعدون": { lat: 36.8065, lng: 10.1658, label: { ar: "باب سعدون / تونس", en: "Bab Saadoun / Tunis", fr: "Bab Saadoun / Tunis" } },
+  "نابل": { lat: 36.4561, lng: 10.7376, label: { ar: "نابل", en: "Nabeul", fr: "Nabeul" } },
+  "nabeul": { lat: 36.4561, lng: 10.7376, label: { ar: "نابل", en: "Nabeul", fr: "Nabeul" } },
+  "طبرقة": { lat: 36.9544, lng: 8.7580, label: { ar: "طبرقة", en: "Tabarka", fr: "Tabarka" } },
+  "tabarka": { lat: 36.9544, lng: 8.7580, label: { ar: "طبرقة", en: "Tabarka", fr: "Tabarka" } },
+  "جندوبة": { lat: 36.5011, lng: 8.7802, label: { ar: "جندوبة", en: "Jendouba", fr: "Jendouba" } },
+  "jendouba": { lat: 36.5011, lng: 8.7802, label: { ar: "جندوبة", en: "Jendouba", fr: "Jendouba" } },
+  "بنزرت": { lat: 37.2744, lng: 9.8739, label: { ar: "بنزرت", en: "Bizerte", fr: "Bizerte" } },
+  "bizerte": { lat: 37.2744, lng: 9.8739, label: { ar: "بنزرت", en: "Bizerte", fr: "Bizerte" } },
+  "سوسة": { lat: 35.8256, lng: 10.6369, label: { ar: "سوسة", en: "Sousse", fr: "Sousse" } },
+  "sousse": { lat: 35.8256, lng: 10.6369, label: { ar: "سوسة", en: "Sousse", fr: "Sousse" } },
+  "عين دراهم": { lat: 36.7775, lng: 8.6865, label: { ar: "وسط مدينة عين دراهم", en: "Ain Drahem Center", fr: "Centre d'Aïn Draham" } },
+  "ain drahem": { lat: 36.7775, lng: 8.6865, label: { ar: "وسط مدينة عين دراهم", en: "Ain Drahem Center", fr: "Centre d'Aïn Draham" } }
+};
+
+const PLACES_DATA = [
+  {
+    id: "la-fougere",
+    name: {
+      ar: "مطعم وصالون شاي La Fougère",
+      en: "La Fougère Restaurant & Tea Salon",
+      fr: "Restaurant & Salon de thé La Fougère"
+    },
+    category: {
+      ar: "مطعم ومقهى • عين دراهم",
+      en: "Restaurant & Café • Ain Drahem",
+      fr: "Restaurant & Café • Aïn Draham"
+    },
+    moodKey: "food",
+    budgetKey: "budget",
+    priceLabel: { ar: "10 - 25 د.ت", en: "10 - 25 TND", fr: "10 - 25 TND" },
+    duration: { ar: "1 - 2 ساعة", en: "1 - 2 hrs", fr: "1 - 2 h" },
+    bestTime: { ar: "الصباح أو بعد الظهر", en: "Morning or Afternoon", fr: "Matin ou Après-midi" },
+    desc: {
+      ar: "مكان دافئ ومريح لفطور الصباح، القهوة، والشاي وسط أجواء عين دراهم الجبلية الهادئة.",
+      en: "A cozy spot for breakfast, coffee, and tea in the peaceful mountain atmosphere of Ain Drahem.",
+      fr: "Un lieu chaleureux pour le petit-déjeuner, le café et le thé au cœur de l'ambiance montagnarde d'Aïn Draham."
+    },
+    tip: {
+      ar: "مثالي لبداية اليوم قبل الخروج في جولة داخل الغابة أو الأسواق.",
+      en: "Ideal to start your day before heading out into the forest or local markets.",
+      fr: "Idéal pour commencer la journée avant une balade en forêt ou au marché."
+    },
+    searchExtra: "لا فوجير فوجير مطعم فطور قهوة la fougere fougere breakfast tea salon de the",
+    emoji: "🍃",
+    lat: 36.7768,
+    lng: 8.6872,
+    periods: ["morning", "afternoon"]
+  },
+  {
+    id: "discovery",
+    name: {
+      ar: "مطعم وكافيه Discovery عين دراهم",
+      en: "Discovery Restaurant & Café Ain Drahem",
+      fr: "Restaurant & Café Discovery Aïn Draham"
+    },
+    category: {
+      ar: "مطعم وكافيه • مدخل الغابة",
+      en: "Restaurant & Café • Forest Entrance",
+      fr: "Restaurant & Café • Entrée Forêt"
+    },
+    moodKey: "food",
+    budgetKey: "mid",
+    priceLabel: { ar: "15 - 35 د.ت", en: "15 - 35 TND", fr: "15 - 35 TND" },
+    duration: { ar: "1.5 - 2.5 ساعة", en: "1.5 - 2.5 hrs", fr: "1.5 - 2.5 h" },
+    bestTime: { ar: "الغداء أو المساء", en: "Lunch or Evening", fr: "Déjeuner ou Soirée" },
+    desc: {
+      ar: "جلسة مريحة محاطة بالأشجار والهواء النقي مع أطباق متنوعة ومشروبات ساخنة وباردة.",
+      en: "A relaxing setting surrounded by trees and fresh air with varied dishes and hot or cold drinks.",
+      fr: "Un cadre agréable entouré d'arbres et d'air pur avec des plats variés et boissons chaudes ou froides."
+    },
+    tip: {
+      ar: "خيار ممتاز للراحة بعد المشي أو التوقف في طريق العودة.",
+      en: "Great stop to unwind after hiking or on your way back.",
+      fr: "Très bon choix pour se reposer après une marche ou sur le chemin du retour."
+    },
+    searchExtra: "ديسكوفري ديسكفري مطعم كافيه غابة discovery cafe restaurant",
+    emoji: "☕",
+    lat: 36.7815,
+    lng: 8.6915,
+    periods: ["afternoon", "evening"]
+  },
+  {
+    id: "beni-mtir",
+    name: {
+      ar: "سد وبحيرة بني مطير",
+      en: "Beni Mtir Dam & Lake",
+      fr: "Barrage & Lac de Béni Mtir"
+    },
+    category: {
+      ar: "طبيعة ومناظر • خمير",
+      en: "Nature & Scenery • Khroumirie",
+      fr: "Nature & Paysages • Khroumirie"
+    },
+    moodKey: "nature",
+    budgetKey: "free",
+    priceLabel: { ar: "مجاني", en: "Free", fr: "Gratuit" },
+    duration: { ar: "2 - 3 ساعات", en: "2 - 3 hrs", fr: "2 - 3 h" },
+    bestTime: { ar: "الصباح الباكر", en: "Early Morning", fr: "Tôt le matin" },
+    desc: {
+      ar: "بحيرة جبلية خلابة تحيط بها غابات البلوط والزان في قلب جبال خمير.",
+      en: "A scenic mountain lake surrounded by oak and beech forests in the heart of the Khroumirie mountains.",
+      fr: "Un lac de montagne pittoresque entouré de forêts de chênes et de hêtres au cœur de la Khroumirie."
+    },
+    tip: {
+      ar: "اصطحب سترة خفيفة لأن النسيم قرب البحيرة يكون منعشاً.",
+      en: "Bring a light jacket as the breeze near the lake is refreshing.",
+      fr: "Prévoyez une veste légère car la brise près du lac est fraîche."
+    },
+    searchExtra: "بني مطير سد بحيرة طبيعة beni mtir dam lake barrage",
+    emoji: "🌊",
+    lat: 36.7381,
+    lng: 8.7422,
+    periods: ["morning"]
+  },
+  {
+    id: "jbel-bir",
+    name: {
+      ar: "مرتفعات جبل بير",
+      en: "Jbel Bir Highlands",
+      fr: "Hauteurs de Jbel Bir"
+    },
+    category: {
+      ar: "مغامرة وإطلالة • عين دراهم",
+      en: "Adventure & Viewpoint • Ain Drahem",
+      fr: "Aventure & Panorama • Aïn Draham"
+    },
+    moodKey: "nature",
+    budgetKey: "free",
+    priceLabel: { ar: "مجاني", en: "Free", fr: "Gratuit" },
+    duration: { ar: "2 ساعة", en: "2 hrs", fr: "2 h" },
+    bestTime: { ar: "قبل الغروب", en: "Before Sunset", fr: "Avant le coucher du soleil" },
+    desc: {
+      ar: "إطلالات بانورامية على الغابات الجبلية والهواء النقي بعيداً عن الضجيج.",
+      en: "Panoramic views over mountain forests and crisp air away from the noise.",
+      fr: "Vues panoramiques sur les forêts de montagne et air pur loin de l'agitation."
+    },
+    tip: {
+      ar: "ارتدِ حذاءً مريحاً للمشي على المسارات الترابية.",
+      en: "Wear comfortable walking shoes for dirt trails.",
+      fr: "Portez des chaussures confortables pour les sentiers."
+    },
+    searchExtra: "جبل بير قمة اطلالة غابة jbel bir viewpoint panorama",
+    emoji: "⛰️",
+    lat: 36.7680,
+    lng: 8.6790,
+    periods: ["afternoon", "morning"]
+  },
+  {
+    id: "oued-zen",
+    name: {
+      ar: "وادي الزان ومسارات الغابة",
+      en: "Oued Zen & Forest Trails",
+      fr: "Oued Zen & Sentiers Forestiers"
+    },
+    category: {
+      ar: "مسار غابي • خمير",
+      en: "Forest Trail • Khroumirie",
+      fr: "Sentier Forestier • Khroumirie"
+    },
+    moodKey: "nature",
+    budgetKey: "free",
+    priceLabel: { ar: "مجاني", en: "Free", fr: "Gratuit" },
+    duration: { ar: "2 - 3 ساعات", en: "2 - 3 hrs", fr: "2 - 3 h" },
+    bestTime: { ar: "الصباح", en: "Morning", fr: "Matin" },
+    desc: {
+      ar: "مسارات طبيعية وسط أشجار الزان الكثيفة وأصوات الطبيعة الهادئة.",
+      en: "Nature trails through dense beech trees and calming forest sounds.",
+      fr: "Sentiers naturels au milieu de hêtres denses et des sons apaisants de la forêt."
+    },
+    tip: {
+      ar: "تأكد من شحن هاتفك والاحتفاظ بقارورة ماء قبل الانطلاق.",
+      en: "Charge your phone and carry water before setting off.",
+      fr: "Chargez votre téléphone et emportez de l'eau avant de partir."
+    },
+    searchExtra: "وادي الزان غابة مشي شلالات oued zen forest trail foret",
+    emoji: "🌲",
+    lat: 36.7920,
+    lng: 8.7120,
+    periods: ["morning"]
+  },
+  {
+    id: "tuiles-souk",
+    name: {
+      ar: "البيوت القرميدية وسوق الحرف",
+      en: "Tiled Roof Houses & Craft Market",
+      fr: "Maisons aux Tuiles & Marché Artisanal"
+    },
+    category: {
+      ar: "تراث وحرف • وسط المدينة",
+      en: "Heritage & Crafts • City Center",
+      fr: "Patrimoine & Artisanat • Centre-ville"
+    },
+    moodKey: "culture",
+    budgetKey: "budget",
+    priceLabel: { ar: "5 - 20 د.ت", en: "5 - 20 TND", fr: "5 - 20 TND" },
+    duration: { ar: "1.5 ساعة", en: "1.5 hrs", fr: "1,5 h" },
+    bestTime: { ar: "الصباح أو الظهيرة", en: "Morning or Midday", fr: "Matin ou Midi" },
+    desc: {
+      ar: "تجول بين البيوت ذات الأسقف القرميدية الحمراء واكتشف المنتجات المحلية والحرف اليدوية.",
+      en: "Stroll among red-tiled houses and discover local goods and traditional crafts.",
+      fr: "Flânez parmi les toits de tuiles rouges et découvrez produits locaux et artisanat."
+    },
+    tip: {
+      ar: "فرصة جيدة لاقتناء هدايا تذكارية ومنتجات جبلية أصيلة.",
+      en: "Great opportunity to pick up authentic mountain souvenirs.",
+      fr: "Bonne occasion d'acheter des souvenirs et produits du terroir."
+    },
+    searchExtra: "قرميد سوق حرف تقاليد وسط المدينة tuiles craft souk marche artisanat",
+    emoji: "🏘️",
+    lat: 36.7778,
+    lng: 8.6860,
+    periods: ["morning", "afternoon"]
+  },
+  {
+    id: "hammam-bourguiba",
+    name: {
+      ar: "منطقة حمام بورقيبة",
+      en: "Hammam Bourguiba Area",
+      fr: "Zone de Hammam Bourguiba"
+    },
+    category: {
+      ar: "استجمام وطبيعة • عين دراهم",
+      en: "Wellness & Nature • Ain Drahem",
+      fr: "Détente & Nature • Aïn Draham"
+    },
+    moodKey: "calm",
+    budgetKey: "budget",
+    priceLabel: { ar: "10 - 25 د.ت", en: "10 - 25 TND", fr: "10 - 25 TND" },
+    duration: { ar: "2 ساعة", en: "2 hrs", fr: "2 h" },
+    bestTime: { ar: "بعد الظهر", en: "Afternoon", fr: "Après-midi" },
+    desc: {
+      ar: "منطقة معروفة بأجوائها الهادئة وطبيعتها الخضراء المناسبة للاستراحة وتجديد النشاط.",
+      en: "Known for its calm vibe and green surroundings ideal for resting and recharging.",
+      fr: "Réputée pour son atmosphère calme et sa verdure idéale pour se ressourcer."
+    },
+    tip: {
+      ar: "مناسبة جداً لراحة منتصف اليوم وسط الطبيعة.",
+      en: "Well suited for a midday break surrounded by nature.",
+      fr: "Parfait pour une pause en milieu de journée en pleine nature."
+    },
+    searchExtra: "حمام بورقيبة استشفاء غابة hammam bourguiba wellness detente",
+    emoji: "♨️",
+    lat: 36.7590,
+    lng: 8.7040,
+    periods: ["afternoon"]
+  },
+  {
+    id: "mtb-trails",
+    name: {
+      ar: "مسارات الدراجات الجبلية والرياضة",
+      en: "Mountain Bike & Fitness Trails",
+      fr: "Sentiers VTT & Parcours Sportifs"
+    },
+    category: {
+      ar: "نشاط رياضي • عين دراهم",
+      en: "Sports Activity • Ain Drahem",
+      fr: "Activité Sportive • Aïn Draham"
+    },
+    moodKey: "nature",
+    budgetKey: "mid",
+    priceLabel: { ar: "20 - 40 د.ت", en: "20 - 40 TND", fr: "20 - 40 TND" },
+    duration: { ar: "2 ساعة", en: "2 hrs", fr: "2 h" },
+    bestTime: { ar: "الصباح الباكر", en: "Early Morning", fr: "Tôt le matin" },
+    desc: {
+      ar: "تمرين بدني وسط المرتفعات والمنحدرات الجبلية لعشاق الرياضة والتحدي.",
+      en: "Active training across hills and slopes for sports and challenge enthusiasts.",
+      fr: "Effort physique sur les reliefs et pentes pour amateurs de sport et de défi."
+    },
+    tip: {
+      ar: "ابدأ بالإحماء جيداً نظراً لطبيعة الطرق الجبلية.",
+      en: "Warm up properly given the hilly terrain.",
+      fr: "Échauffez-vous bien en raison du relief montagneux."
+    },
+    searchExtra: "دراجات رياضة لياقة جبل vtt bike cycling sport fitness",
+    emoji: "🚴",
+    lat: 36.7805,
+    lng: 8.6820,
+    periods: ["morning"]
+  },
+  {
+    id: "local-cuisine",
+    name: {
+      ar: "مائدة الأكلات الجبلية التقليدية",
+      en: "Traditional Mountain Cuisine Table",
+      fr: "Table de Cuisine Montagnarde"
+    },
+    category: {
+      ar: "مطبخ محلي • عين دراهم",
+      en: "Local Cuisine • Ain Drahem",
+      fr: "Cuisine Locale • Aïn Draham"
+    },
+    moodKey: "food",
+    budgetKey: "budget",
+    priceLabel: { ar: "12 - 28 د.ت", en: "12 - 28 TND", fr: "12 - 28 TND" },
+    duration: { ar: "1.5 ساعة", en: "1.5 hrs", fr: "1,5 h" },
+    bestTime: { ar: "وقت الغداء", en: "Lunchtime", fr: "Heure du déjeuner" },
+    desc: {
+      ar: "تذوق النكهات المحلية والأطباق الدافئة التي تميز المطبخ الجبلي في الشمال الغربي.",
+      en: "Taste local flavors and warm dishes signature to northwest mountain cooking.",
+      fr: "Savourez les plats chauds et saveurs du terroir du Nord-Ouest."
+    },
+    tip: {
+      ar: "يُفضل الذهاب مبكراً وقت الذروة لضمان توفر الأطباق الطازجة.",
+      en: "Arrive before peak hours for the freshest dishes.",
+      fr: "Venez un peu avant l'affluence pour profiter des plats frais."
+    },
+    searchExtra: "اكلات تقليدية غداء عشاء كسكسي خبز شعير cuisine traditional local food",
+    emoji: "🍲",
+    lat: 36.7762,
+    lng: 8.6852,
+    periods: ["afternoon"]
+  },
+  {
+    id: "qwaydia-spa",
+    name: {
+      ar: "حمام القوايدية والراحة الجبلية",
+      en: "Qwaydia Bath & Mountain Rest",
+      fr: "Hammam Qwaydia & Détente"
+    },
+    category: {
+      ar: "استرخاء • عين دراهم",
+      en: "Relaxation • Ain Drahem",
+      fr: "Relaxation • Aïn Draham"
+    },
+    moodKey: "calm",
+    budgetKey: "mid",
+    priceLabel: { ar: "15 - 35 د.ت", en: "15 - 35 TND", fr: "15 - 35 TND" },
+    duration: { ar: "1.5 - 2 ساعة", en: "1.5 - 2 hrs", fr: "1,5 - 2 h" },
+    bestTime: { ar: "المساء", en: "Evening", fr: "Soirée" },
+    desc: {
+      ar: "جلسة استرخاء وتهدئة العضلات بعد يوم من المشي أو التنقل في الجبال.",
+      en: "Relaxation session to unwind muscles after a day of walking or mountain travel.",
+      fr: "Moment de détente pour relâcher les muscles après une journée en montagne."
+    },
+    tip: {
+      ar: "مثالي في نهاية يوم حافل بالحركة.",
+      en: "Ideal at the end of an active day.",
+      fr: "Idéal en fin de journée bien remplie."
+    },
+    searchExtra: "قوايدية حمام استرخاء راحة qwaydia hammam relaxation spa",
+    emoji: "🧖",
+    lat: 36.7745,
+    lng: 8.6895,
+    periods: ["evening", "afternoon"]
+  },
+  {
+    id: "hearth-tea-night",
+    name: {
+      ar: "سهرة المدفأة والشاي الجبلي",
+      en: "Hearth & Mountain Tea Night",
+      fr: "Soirée Cheminée & Thé de Montagne"
+    },
+    category: {
+      ar: "أجواء مسائية • عين دراهم",
+      en: "Evening Vibe • Ain Drahem",
+      fr: "Ambiance du Soir • Aïn Draham"
+    },
+    moodKey: "calm",
+    budgetKey: "budget",
+    priceLabel: { ar: "8 - 20 د.ت", en: "8 - 20 TND", fr: "8 - 20 TND" },
+    duration: { ar: "1.5 - 2 ساعة", en: "1.5 - 2 hrs", fr: "1,5 - 2 h" },
+    bestTime: { ar: "المساء والليل", en: "Evening & Night", fr: "Soirée & Nuit" },
+    desc: {
+      ar: "ختام هادئ ودافئ للأمسية مع الشاي الساخن والأحاديث المريحة مع الأصدقاء.",
+      en: "A warm, quiet evening wrap-up with hot tea and relaxed conversation with friends.",
+      fr: "Une fin de soirée chaleureuse autour d'un thé chaud et d'échanges conviviaux."
+    },
+    tip: {
+      ar: "أجواء عين دراهم ليلاً باردة؛ خطط لوسيلة عودة مريحة.",
+      en: "Mountain nights get chilly; plan a comfortable ride back.",
+      fr: "Les nuits sont fraîches en altitude ; prévoyez votre retour."
+    },
+    searchExtra: "سهرة مدفأة شاي ليل دفء tea night hearth soir cheminée",
+    emoji: "🔥",
+    lat: 36.7771,
+    lng: 8.6878,
+    periods: ["evening"]
+  },
+
+  /* Hotels — Ain Drahem, Hammam Bourguiba & Tabarka */
+  {
+    id: "hotel-residence-panorama",
+    name: {
+      ar: "Résidence Panorama (فندق نجمتان)",
+      en: "Résidence Panorama (2-Star Hotel)",
+      fr: "Résidence Panorama (Hôtel 2 étoiles)"
+    },
+    category: {
+      ar: "فندق ★★ • 3,6 (80) • عين دراهم",
+      en: "2★ Hotel • 3.6 (80) • Ain Drahem",
+      fr: "Hôtel 2★ • 3,6 (80) • Aïn Draham"
+    },
+    moodKey: "hotels",
+    budgetKey: "budget",
+    priceLabel: { ar: "67 د.ت", en: "67 TND", fr: "67 DT" },
+    duration: { ar: "إقامة ليلية", en: "Overnight stay", fr: "Nuitée" },
+    bestTime: { ar: "طوال السنة", en: "Year-round", fr: "Toute l'année" },
+    desc: {
+      ar: "خيار إقامة اقتصادي في عين دراهم بتصنيف نجمتين وتقييم 3,6 (80 مراجعة).",
+      en: "Budget-friendly stay in Ain Drahem rated 2 stars with a 3.6 score (80 reviews).",
+      fr: "Option économique à Aïn Draham classée 2 étoiles avec une note de 3,6 (80 avis)."
+    },
+    tip: {
+      ar: "مناسب للمسافرين الباحثين عن إقامة اقتصادية قريبة من وسط عين دراهم.",
+      en: "Good fit for travelers looking for a budget base near central Ain Drahem.",
+      fr: "Adapté aux voyageurs recherchant un séjour économique près du centre."
+    },
+    searchExtra: "residence panorama فندق نجمتان اقتصادي 67 dt hotels hotel",
+    emoji: "🏨",
+    lat: 36.7760,
+    lng: 8.6855,
+    periods: ["evening"]
+  },
+  {
+    id: "hotel-el-mouradi-hammam-bourguiba",
+    name: {
+      ar: "El Mouradi Hammam Bourguiba (فندق 4 نجوم)",
+      en: "El Mouradi Hammam Bourguiba (4-Star Hotel)",
+      fr: "El Mouradi Hammam Bourguiba (Hôtel 4 étoiles)"
+    },
+    category: {
+      ar: "فندق ★★★★ • 4,0 (683) • حمام بورقيبة",
+      en: "4★ Hotel • 4.0 (683) • Hammam Bourguiba",
+      fr: "Hôtel 4★ • 4,0 (683) • Hammam Bourguiba"
+    },
+    moodKey: "hotels",
+    budgetKey: "mid",
+    priceLabel: { ar: "243 د.ت", en: "243 TND", fr: "243 DT" },
+    duration: { ar: "إقامة ليلية", en: "Overnight stay", fr: "Nuitée" },
+    bestTime: { ar: "عطلة نهاية الأسبوع والربيع/الشتاء", en: "Weekends & All Seasons", fr: "Week-ends & Toutes saisons" },
+    desc: {
+      ar: "فندق 4 نجوم في منطقة حمام بورقيبة وسط الطبيعة الجبلية بتقييم 4,0 (683 مراجعة).",
+      en: "4-star hotel in the Hammam Bourguiba mountain area rated 4.0 (683 reviews).",
+      fr: "Hôtel 4 étoiles à Hammam Bourguiba en pleine nature, noté 4,0 (683 avis)."
+    },
+    tip: {
+      ar: "خيار مريح للجمع بين الإقامة الفندقية والهدوء الجبلي في المنطقة.",
+      en: "Comfortable choice combining hotel amenities with quiet mountain surroundings.",
+      fr: "Bon choix pour allier confort hôtelier et calme de la forêt."
+    },
+    searchExtra: "el mouradi hammam bourguiba المرادي فندق 4 نجوم 243 dt hotels hotel",
+    emoji: "🏨",
+    lat: 36.7585,
+    lng: 8.7035,
+    periods: ["evening"]
+  },
+  {
+    id: "hotel-nour-el-ain",
+    name: {
+      ar: "Hotel Nour El Ain (فندق 4 نجوم)",
+      en: "Hotel Nour El Ain (4-Star Hotel)",
+      fr: "Hotel Nour El Ain (Hôtel 4 étoiles)"
+    },
+    category: {
+      ar: "فندق ★★★★ • 3,6 (227) • عين دراهم",
+      en: "4★ Hotel • 3.6 (227) • Ain Drahem",
+      fr: "Hôtel 4★ • 3,6 (227) • Aïn Draham"
+    },
+    moodKey: "hotels",
+    budgetKey: "mid",
+    priceLabel: { ar: "212 د.ت", en: "212 TND", fr: "212 DT" },
+    duration: { ar: "إقامة ليلية", en: "Overnight stay", fr: "Nuitée" },
+    bestTime: { ar: "طوال السنة", en: "Year-round", fr: "Toute l'année" },
+    desc: {
+      ar: "فندق 4 نجوم في عين دراهم بتقييم 3,6 (227 مراجعة) وسعر تقريبي 212 د.ت.",
+      en: "4-star hotel in Ain Drahem rated 3.6 (227 reviews) around 212 TND.",
+      fr: "Hôtel 4 étoiles à Aïn Draham noté 3,6 (227 avis) autour de 212 DT."
+    },
+    tip: {
+      ar: "احجز مسبقاً خلال عطلات نهاية الأسبوع والعطل المدرسية.",
+      en: "Book ahead during weekends and school holidays.",
+      fr: "Réservez à l'avance pendant les week-ends et vacances scolaires."
+    },
+    searchExtra: "hotel nour el ain نور العين فندق 4 نجوم 212 dt hotels",
+    emoji: "🏨",
+    lat: 36.7785,
+    lng: 8.6890,
+    periods: ["evening"]
+  },
+  {
+    id: "hotel-la-foret",
+    name: {
+      ar: "Hôtel La Forêt (فندق 4 نجوم)",
+      en: "Hôtel La Forêt (4-Star Hotel)",
+      fr: "Hôtel La Forêt (Hôtel 4 étoiles)"
+    },
+    category: {
+      ar: "فندق ★★★★ • 4,7 (526) • عين دراهم",
+      en: "4★ Hotel • 4.7 (526) • Ain Drahem",
+      fr: "Hôtel 4★ • 4,7 (526) • Aïn Draham"
+    },
+    moodKey: "hotels",
+    budgetKey: "luxury",
+    priceLabel: { ar: "409 د.ت", en: "409 TND", fr: "409 DT" },
+    duration: { ar: "إقامة ليلية", en: "Overnight stay", fr: "Nuitée" },
+    bestTime: { ar: "طوال السنة", en: "Year-round", fr: "Toute l'année" },
+    desc: {
+      ar: "فندق 4 نجوم في عين دراهم بتقييم مرتفع 4,7 (526 مراجعة) وسط الأجواء الغابية.",
+      en: "4-star hotel in Ain Drahem with a high 4.7 rating (526 reviews) in a forest setting.",
+      fr: "Hôtel 4 étoiles à Aïn Draham très bien noté (4,7 • 526 avis) en bord de forêt."
+    },
+    tip: {
+      ar: "من أبرز خيارات الإقامة في عين دراهم من حيث التقييم والأجواء.",
+      en: "One of the highest-rated stays in Ain Drahem for setting and comfort.",
+      fr: "L'une des adresses les mieux notées d'Aïn Draham pour le cadre."
+    },
+    searchExtra: "hotel la foret الغابة فندق 4 نجوم 409 dt hotels",
+    emoji: "🏨",
+    lat: 36.7830,
+    lng: 8.6930,
+    periods: ["evening"]
+  },
+  {
+    id: "hotel-la-cigale-tabarka",
+    name: {
+      ar: "LA CIGALE TABARKA HÔTEL - THALASSO & SPA - GOLF (5 نجوم)",
+      en: "La Cigale Tabarka Hôtel - Thalasso & Spa - Golf (5-Star)",
+      fr: "La Cigale Tabarka Hôtel - Thalasso & Spa - Golf (5 étoiles)"
+    },
+    category: {
+      ar: "فندق ★★★★★ • 4,5 (1 780) • طبرقة",
+      en: "5★ Hotel • 4.5 (1,780) • Tabarka",
+      fr: "Hôtel 5★ • 4,5 (1 780) • Tabarka"
+    },
+    moodKey: "hotels",
+    budgetKey: "luxury",
+    priceLabel: { ar: "402 د.ت", en: "402 TND", fr: "402 DT" },
+    duration: { ar: "إقامة ليلية", en: "Overnight stay", fr: "Nuitée" },
+    bestTime: { ar: "طوال السنة", en: "Year-round", fr: "Toute l'année" },
+    desc: {
+      ar: "منتجع وفندق 5 نجوم في طبرقة مع ثالاسو وسبا وغولف بتقييم 4,5 (1 780 مراجعة).",
+      en: "5-star resort hotel in Tabarka with thalasso, spa, and golf, rated 4.5 (1,780 reviews).",
+      fr: "Hôtel 5 étoiles à Tabarka avec thalasso, spa et golf, noté 4,5 (1 780 avis)."
+    },
+    tip: {
+      ar: "خيار قريب من عين دراهم لمن يفضل إقامة فاخرة وخدمات سبا وغولف على الساحل.",
+      en: "Nearby coastal option if you want 5-star resort, spa, and golf facilities.",
+      fr: "Option côtière proche d'Aïn Draham pour un séjour spa, thalasso et golf."
+    },
+    searchExtra: "la cigale tabarka hotel thalasso spa golf طبرقة 5 نجوم 402 dt hotels",
+    emoji: "🏨",
+    lat: 36.9565,
+    lng: 8.7425,
+    periods: ["evening"]
+  },
+  {
+    id: "hotel-mehari-tabarka",
+    name: {
+      ar: "Mehari Tabarka Hotel & Residence (فندق 4 نجوم)",
+      en: "Mehari Tabarka Hotel & Residence (4-Star)",
+      fr: "Mehari Tabarka Hotel & Residence (Hôtel 4 étoiles)"
+    },
+    category: {
+      ar: "فندق ★★★★ • 3,3 (1 008) • طبرقة",
+      en: "4★ Hotel • 3.3 (1,008) • Tabarka",
+      fr: "Hôtel 4★ • 3,3 (1 008) • Tabarka"
+    },
+    moodKey: "hotels",
+    budgetKey: "budget",
+    priceLabel: { ar: "143 د.ت", en: "143 TND", fr: "143 DT" },
+    duration: { ar: "إقامة ليلية", en: "Overnight stay", fr: "Nuitée" },
+    bestTime: { ar: "طوال السنة", en: "Year-round", fr: "Toute l'année" },
+    desc: {
+      ar: "فندق وإقامة 4 نجوم في طبرقة بسعر تقريبي 143 د.ت وتقييم 3,3 (1 008 مراجعة).",
+      en: "4-star hotel and residence in Tabarka around 143 TND, rated 3.3 (1,008 reviews).",
+      fr: "Hôtel & résidence 4 étoiles à Tabarka autour de 143 DT, noté 3,3 (1 008 avis)."
+    },
+    tip: {
+      ar: "مناسب لمن يجمع بين جولة في عين دراهم والإقامة في طبرقة.",
+      en: "Practical option for pairing an Ain Drahem trip with a stay in Tabarka.",
+      fr: "Pratique pour combiner excursion à Aïn Draham et séjour à Tabarka."
+    },
+    searchExtra: "mehari tabarka hotel residence مهاري طبرقة 4 نجوم 143 dt hotels",
+    emoji: "🏨",
+    lat: 36.9550,
+    lng: 8.7520,
+    periods: ["evening"]
+  },
+  {
+    id: "hotel-dar-ismail-tabarka",
+    name: {
+      ar: "HÔTEL DAR ISMAIL à Tabarka (فندق 5 نجوم)",
+      en: "Hôtel Dar Ismail Tabarka (5-Star Hotel)",
+      fr: "Hôtel Dar Ismail à Tabarka (Hôtel 5 étoiles)"
+    },
+    category: {
+      ar: "فندق ★★★★★ • 3,0 (1 131) • طبرقة",
+      en: "5★ Hotel • 3.0 (1,131) • Tabarka",
+      fr: "Hôtel 5★ • 3,0 (1 131) • Tabarka"
+    },
+    moodKey: "hotels",
+    budgetKey: "mid",
+    priceLabel: { ar: "215 د.ت", en: "215 TND", fr: "215 DT" },
+    duration: { ar: "إقامة ليلية", en: "Overnight stay", fr: "Nuitée" },
+    bestTime: { ar: "طوال السنة", en: "Year-round", fr: "Toute l'année" },
+    desc: {
+      ar: "فندق 5 نجوم في طبرقة بسعر تقريبي 215 د.ت وتقييم 3,0 (1 131 مراجعة).",
+      en: "5-star hotel in Tabarka around 215 TND, rated 3.0 (1,131 reviews).",
+      fr: "Hôtel 5 étoiles à Tabarka autour de 215 DT, noté 3,0 (1 131 avis)."
+    },
+    tip: {
+      ar: "يبعد مسافة قصيرة بالسيارة عن عين دراهم عبر الطريق الجبلية.",
+      en: "A short mountain drive away from Ain Drahem.",
+      fr: "À courte distance en voiture d'Aïn Draham par la route de montagne."
+    },
+    searchExtra: "dar ismail tabarka دار اسماعيل طبرقة 5 نجوم 215 dt hotels",
+    emoji: "🏨",
+    lat: 36.9530,
+    lng: 8.7380,
+    periods: ["evening"]
+  },
+  {
+    id: "hotel-corail-royal-tabarka",
+    name: {
+      ar: "Corail Royal Hotel & Residence (فندق 4 نجوم)",
+      en: "Corail Royal Hotel & Residence (4-Star)",
+      fr: "Corail Royal Hotel & Residence (Hôtel 4 étoiles)"
+    },
+    category: {
+      ar: "فندق ★★★★ • 3,5 (138) • طبرقة",
+      en: "4★ Hotel • 3.5 (138) • Tabarka",
+      fr: "Hôtel 4★ • 3,5 (138) • Tabarka"
+    },
+    moodKey: "hotels",
+    budgetKey: "budget",
+    priceLabel: { ar: "141 د.ت", en: "141 TND", fr: "141 DT" },
+    duration: { ar: "إقامة ليلية", en: "Overnight stay", fr: "Nuitée" },
+    bestTime: { ar: "طوال السنة", en: "Year-round", fr: "Toute l'année" },
+    desc: {
+      ar: "فندق وإقامة 4 نجوم في طبرقة بسعر تقريبي 141 د.ت وتقييم 3,5 (138 مراجعة).",
+      en: "4-star hotel and residence in Tabarka around 141 TND, rated 3.5 (138 reviews).",
+      fr: "Hôtel & résidence 4 étoiles à Tabarka autour de 141 DT, noté 3,5 (138 avis)."
+    },
+    tip: {
+      ar: "خيار مناسب بميزانية متوسطة في طبرقة بالقرب من الشمال الغربي.",
+      en: "Budget-friendly 4-star option in Tabarka near the northwest region.",
+      fr: "Option abordable à Tabarka pour séjourner dans le Nord-Ouest."
+    },
+    searchExtra: "corail royal hotel residence كورال رويال طبرقة 4 نجوم 141 dt hotels",
+    emoji: "🏨",
+    lat: 36.9570,
+    lng: 8.7595,
+    periods: ["evening"]
+  }
+];
+
+const UI_TEXT = {
+  ar: {
+    dir: "rtl",
+    langAttr: "ar",
+    appTitle: "Welcome to Ain Drahem",
+    appSubtitle: "دليل الجولات، المطاعم، الفنادق، المسارات وGPS في أعالي خمير",
+    weatherPill: "🌦️ عين دراهم: 14°C • نسيم جبلي",
+    quickItineraryBtn: "✨ خطة اليوم",
+    originPrefixManual: "نقطة الانطلاق",
+    originPrefixGps: "موقعك المباشر (GPS)",
+    toggleOriginBoxBtn: "📍 تغيير نقطة الانطلاق",
+    tryGpsBtn: "🛰️ تحديد موقعي (GPS)",
+    customOriginPlaceholder: "اكتب اسم مدينة (مثال: طبرقة، جندوبة) أو إحداثيات مثل 36.7775, 8.6865",
+    saveCustomOriginBtn: "حفظ النقطة",
+    searchPlaceholder: "ابحث عن مكان أو مطعم أو فندق (مثال: La Fougère، La Forêt، Cigale، بني مطير...)",
+    moodFilterLabel: "حسب المزاج والتجربة:",
+    budgetFilterLabel: "حسب الميزانية:",
+    moods: {
+      all: "الكل ✨",
+      hotels: "فنادق وإقامة 🏨",
+      nature: "طبيعة ومغامرة 🌲",
+      calm: "استرخاء وهدوء ☕",
+      food: "أكل ومقاهي 🍽️",
+      culture: "ثقافة وتراث 🏛️"
+    },
+    budgets: {
+      all: "الكل",
+      free: "مجاني 🆓",
+      budget: "اقتصادي",
+      mid: "متوسط",
+      luxury: "فاخر"
+    },
+    exploreSectionTitle: "وجهات وفنادق عين دراهم",
+    placeSingular: "وجهة",
+    placePlural: "وجهات",
+    sortNearest: "📍 ترتيب حسب الأقرب لموقعي",
+    sortedNearest: "✅ مرتب حسب الأقرب",
+    kmUnit: "كم",
+    minsUnit: "دقيقة",
+    detailsBtn: "التفاصيل",
+    routeBtn: "🧭 المسار الآن",
+    noResultsTitle: "لا توجد نتائج مطابقة للبحث أو الفلتر الحالي",
+    resetFiltersBtn: "إعادة ضبط الفلاتر",
+    mapSectionTitle: "🗺️ خريطة وجهات وفنادق عين دراهم",
+    mapSectionDesc: "اختر أي وجهة أو فندق لعرض موقعه على الخريطة أو بدء الملاحة مباشرة عبر Google Maps.",
+    mapDirectRouteLink: "🧭 المسار في Google Maps",
+    itinSectionTitle: "🧭 خط سيرك اليومي في عين دراهم",
+    itinSectionDesc: "برنامج منسق من 3 محطات (صباح، ظهيرة، مساء) مع إمكانية تبديل أي محطة.",
+    shuffleItineraryBtn: "🔄 توليد برنامج جديد",
+    fullRouteMapsBtn: "🗺️ فتح المسار الكامل",
+    itinStopsLabel: "البرنامج اليومي",
+    itinDistLabel: "إجمالي المسافة من انطلاقك",
+    itinCostLabel: "تقدير الميزانية",
+    stopsCount: n => `${n} محطات`,
+    estCost: v => `من ${v} د.ت`,
+    periodNames: {
+      morning: "المحطة الصباحية",
+      afternoon: "محطة بعد الظهر",
+      evening: "المحطة المسائية"
+    },
+    swapBtn: "تبديل",
+    legRouteBtn: "🧭 المسار",
+    stageDist: d => `مسافة المرحلة: ${d} كم`,
+    favSectionTitle: "❤️ الوجهات المفضلة",
+    favSectionDesc: "الأماكن والفنادق التي حفظتها للعودة إليها في رحلتك القادمة.",
+    clearFavsBtn: "🗑️ تفريغ القائمة",
+    emptyFavs: "لا توجد وجهات في المفضلة حالياً. اضغط على القلب 🤍 في أي بطاقة لحفظها.",
+    navExploreLabel: "استكشف",
+    navMapLabel: "الخريطة",
+    navItinLabel: "خط سيرك",
+    navFavLabel: "المفضلة",
+    bestTimePrefix: "الأنسب",
+    tipPrefix: "💡 نصيحة محلية:",
+    startFromHereBtn: "🧭 انطلق من موقعك الحالي",
+    savedBtn: "❤️ محفوظ",
+    saveBtn: "🤍 حفظ",
+    showOnMapTabBtn: "🗺️ عرض في تبويب الخريطة",
+    toastAddedFav: "تمت الإضافة إلى المفضلة ❤️",
+    toastRemovedFav: "تمت الإزالة من المفضلة",
+    toastClearedFavs: "تم تفريغ قائمة المفضلة",
+    toastSwappedStop: "تم تبديل المحطة بنجاح 🔄",
+    toastNewItin: "تم توليد خط سير جديد ✨",
+    toastGpsChecking: "جاري تحديد موقعك عبر GPS...",
+    toastGpsSuccess: "تم تحديث موقعك المباشر بنجاح ✅",
+    toastGpsFallback: "لم يتم تفعيل GPS — يمكنك اختيار نقطة الانطلاق يدوياً",
+    toastNoGpsSupport: "المتصفح لا يدعم GPS — استخدم نقطة الانطلاق اليدوية",
+    toastEnterOrigin: "اكتب اسم مدينة أو إحداثيات أولاً",
+    toastCoordSaved: "تم حفظ الإحداثيات بنجاح",
+    toastOriginSet: lbl => `تم تعيين نقطة الانطلاق: ${lbl}`,
+    toastInvalidOrigin: "اختر من النقاط الجاهزة أو أدخل إحداثيات مثل 36.7775, 8.6865",
+    customCoordsLabel: "إحداثيات مخصصة"
+  },
+  en: {
+    dir: "ltr",
+    langAttr: "en",
+    appTitle: "Welcome to Ain Drahem",
+    appSubtitle: "Explore trails, restaurants, hotels, routes & GPS in the Khroumirie mountains",
+    weatherPill: "🌦️ Ain Drahem: 14°C • Mountain breeze",
+    quickItineraryBtn: "✨ Day Plan",
+    originPrefixManual: "Starting point",
+    originPrefixGps: "Live GPS location",
+    toggleOriginBoxBtn: "📍 Change starting point",
+    tryGpsBtn: "🛰️ Use my GPS",
+    customOriginPlaceholder: "Enter a city (e.g. Tabarka, Jendouba) or coordinates like 36.7775, 8.6865",
+    saveCustomOriginBtn: "Save point",
+    searchPlaceholder: "Search places, restaurants or hotels (e.g. La Fougère, La Forêt, Cigale...)",
+    moodFilterLabel: "By mood & experience:",
+    budgetFilterLabel: "By budget:",
+    moods: {
+      all: "All ✨",
+      hotels: "Hotels & Stay 🏨",
+      nature: "Nature & Adventure 🌲",
+      calm: "Calm & Relaxation ☕",
+      food: "Food & Cafés 🍽️",
+      culture: "Culture & Heritage 🏛️"
+    },
+    budgets: {
+      all: "All",
+      free: "Free 🆓",
+      budget: "Budget",
+      mid: "Mid-range",
+      luxury: "Luxury"
+    },
+    exploreSectionTitle: "Ain Drahem Spots & Hotels",
+    placeSingular: "spot",
+    placePlural: "spots",
+    sortNearest: "📍 Sort by nearest to me",
+    sortedNearest: "✅ Sorted by nearest",
+    kmUnit: "km",
+    minsUnit: "min",
+    detailsBtn: "Details",
+    routeBtn: "🧭 Directions",
+    noResultsTitle: "No places match your current search or filters",
+    resetFiltersBtn: "Reset filters",
+    mapSectionTitle: "🗺️ Ain Drahem Spots & Hotels Map",
+    mapSectionDesc: "Pick any spot or hotel to view its location on the map or start navigation in Google Maps.",
+    mapDirectRouteLink: "🧭 Open in Google Maps",
+    itinSectionTitle: "🧭 Your Daily Ain Drahem Itinerary",
+    itinSectionDesc: "A 3-stop plan (morning, afternoon, evening) with one-tap stop swapping.",
+    shuffleItineraryBtn: "🔄 New itinerary",
+    fullRouteMapsBtn: "🗺️ Open full route",
+    itinStopsLabel: "Daily plan",
+    itinDistLabel: "Total distance from start",
+    itinCostLabel: "Estimated budget",
+    stopsCount: n => `${n} stops`,
+    estCost: v => `From ${v} TND`,
+    periodNames: {
+      morning: "Morning Stop",
+      afternoon: "Afternoon Stop",
+      evening: "Evening Stop"
+    },
+    swapBtn: "Swap",
+    legRouteBtn: "🧭 Route",
+    stageDist: d => `Leg distance: ${d} km`,
+    favSectionTitle: "❤️ Favorite Spots",
+    favSectionDesc: "Places and hotels you saved to revisit on your next trip.",
+    clearFavsBtn: "🗑️ Clear list",
+    emptyFavs: "No favorites saved yet. Tap the heart 🤍 on any card to save it.",
+    navExploreLabel: "Explore",
+    navMapLabel: "Map",
+    navItinLabel: "Itinerary",
+    navFavLabel: "Favorites",
+    bestTimePrefix: "Best time",
+    tipPrefix: "💡 Local tip:",
+    startFromHereBtn: "🧭 Start from current origin",
+    savedBtn: "❤️ Saved",
+    saveBtn: "🤍 Save",
+    showOnMapTabBtn: "🗺️ View in Map tab",
+    toastAddedFav: "Added to favorites ❤️",
+    toastRemovedFav: "Removed from favorites",
+    toastClearedFavs: "Favorites cleared",
+    toastSwappedStop: "Stop swapped 🔄",
+    toastNewItin: "New itinerary generated ✨",
+    toastGpsChecking: "Detecting your GPS location...",
+    toastGpsSuccess: "Live GPS location updated ✅",
+    toastGpsFallback: "GPS unavailable — choose a starting point manually",
+    toastNoGpsSupport: "Browser doesn't support GPS — use manual origin",
+    toastEnterOrigin: "Enter a city name or coordinates first",
+    toastCoordSaved: "Coordinates saved",
+    toastOriginSet: lbl => `Starting point set: ${lbl}`,
+    toastInvalidOrigin: "Pick a preset or enter coordinates like 36.7775, 8.6865",
+    customCoordsLabel: "Custom coordinates"
+  },
+  fr: {
+    dir: "ltr",
+    langAttr: "fr",
+    appTitle: "Welcome to Ain Drahem",
+    appSubtitle: "Balades, restaurants, hôtels, itinéraires et GPS au cœur de la Khroumirie",
+    weatherPill: "🌦️ Aïn Draham : 14°C • Brise de montagne",
+    quickItineraryBtn: "✨ Plan du jour",
+    originPrefixManual: "Point de départ",
+    originPrefixGps: "Position GPS en direct",
+    toggleOriginBoxBtn: "📍 Changer le départ",
+    tryGpsBtn: "🛰️ Ma position (GPS)",
+    customOriginPlaceholder: "Entrez une ville (ex. Tabarka, Jendouba) ou coordonnées comme 36.7775, 8.6865",
+    saveCustomOriginBtn: "Enregistrer",
+    searchPlaceholder: "Rechercher un lieu, restaurant ou hôtel (ex. La Fougère, La Forêt, Cigale...)",
+    moodFilterLabel: "Selon l'envie et l'ambiance :",
+    budgetFilterLabel: "Selon le budget :",
+    moods: {
+      all: "Tout ✨",
+      hotels: "Hôtels & Séjour 🏨",
+      nature: "Nature & Aventure 🌲",
+      calm: "Calme & Détente ☕",
+      food: "Restos & Cafés 🍽️",
+      culture: "Culture & Patrimoine 🏛️"
+    },
+    budgets: {
+      all: "Tout",
+      free: "Gratuit 🆓",
+      budget: "Économique",
+      mid: "Moyen",
+      luxury: "Luxe"
+    },
+    exploreSectionTitle: "Lieux & Hôtels à Aïn Draham",
+    placeSingular: "lieu",
+    placePlural: "lieux",
+    sortNearest: "📍 Trier par proximité",
+    sortedNearest: "✅ Trié par proximité",
+    kmUnit: "km",
+    minsUnit: "min",
+    detailsBtn: "Détails",
+    routeBtn: "🧭 Itinéraire",
+    noResultsTitle: "Aucun résultat ne correspond à votre recherche ou vos filtres",
+    resetFiltersBtn: "Réinitialiser les filtres",
+    mapSectionTitle: "🗺️ Carte des lieux & hôtels d'Aïn Draham",
+    mapSectionDesc: "Choisissez un lieu ou un hôtel pour l'afficher sur la carte ou lancer l'itinéraire Google Maps.",
+    mapDirectRouteLink: "🧭 Ouvrir dans Google Maps",
+    itinSectionTitle: "🧭 Votre itinéraire du jour à Aïn Draham",
+    itinSectionDesc: "Programme en 3 étapes (matin, après-midi, soirée) avec échange facile d'étape.",
+    shuffleItineraryBtn: "🔄 Nouvel itinéraire",
+    fullRouteMapsBtn: "🗺️ Ouvrir l'itinéraire complet",
+    itinStopsLabel: "Programme du jour",
+    itinDistLabel: "Distance totale depuis le départ",
+    itinCostLabel: "Budget estimé",
+    stopsCount: n => `${n} étapes`,
+    estCost: v => `Dès ${v} TND`,
+    periodNames: {
+      morning: "Étape du matin",
+      afternoon: "Étape de l'après-midi",
+      evening: "Étape de la soirée"
+    },
+    swapBtn: "Échanger",
+    legRouteBtn: "🧭 Trajet",
+    stageDist: d => `Distance de l'étape : ${d} km`,
+    favSectionTitle: "❤️ Lieux favoris",
+    favSectionDesc: "Les lieux et hôtels enregistrés pour votre prochain séjour.",
+    clearFavsBtn: "🗑️ Vider la liste",
+    emptyFavs: "Aucun favori pour l'instant. Appuyez sur le cœur 🤍 d'une fiche pour l'ajouter.",
+    navExploreLabel: "Explorer",
+    navMapLabel: "Carte",
+    navItinLabel: "Itinéraire",
+    navFavLabel: "Favoris",
+    bestTimePrefix: "Moment idéal",
+    tipPrefix: "💡 Conseil local :",
+    startFromHereBtn: "🧭 Partir du point sélectionné",
+    savedBtn: "❤️ Favori",
+    saveBtn: "🤍 Ajouter",
+    showOnMapTabBtn: "🗺️ Voir dans l'onglet Carte",
+    toastAddedFav: "Ajouté aux favoris ❤️",
+    toastRemovedFav: "Retiré des favoris",
+    toastClearedFavs: "Liste des favoris vidée",
+    toastSwappedStop: "Étape remplacée 🔄",
+    toastNewItin: "Nouvel itinéraire généré ✨",
+    toastGpsChecking: "Recherche de votre position GPS...",
+    toastGpsSuccess: "Position GPS mise à jour ✅",
+    toastGpsFallback: "GPS indisponible — choisissez un point de départ manuellement",
+    toastNoGpsSupport: "Le navigateur ne prend pas en charge le GPS — utilisez le départ manuel",
+    toastEnterOrigin: "Saisissez d'abord une ville ou des coordonnées",
+    toastCoordSaved: "Coordonnées enregistrées",
+    toastOriginSet: lbl => `Point de départ défini : ${lbl}`,
+    toastInvalidOrigin: "Choisissez un raccourci ou saisissez des coordonnées comme 36.7775, 8.6865",
+    customCoordsLabel: "Coordonnées personnalisées"
+  }
+};
+
+let state = {
+  lang: "ar",
+  moodKey: "all",
+  budgetKey: "all",
+  search: "",
+  sortByNearest: false,
+  origin: {
+    lat: PRESET_LOCATIONS.center.lat,
+    lng: PRESET_LOCATIONS.center.lng,
+    presetKey: "center",
+    customLabel: null,
+    source: "manual"
+  },
+  favorites: JSON.parse(localStorage.getItem("forja_ain_draham_favs") || "[]"),
+  itinerary: [],
+  selectedMapId: PLACES_DATA[0].id
+};
+
+function t() {
+  return UI_TEXT[state.lang] || UI_TEXT.ar;
+}
+
+function getOriginLabel() {
+  if (state.origin.presetKey && PRESET_LOCATIONS[state.origin.presetKey]) {
+    return PRESET_LOCATIONS[state.origin.presetKey].label[state.lang];
+  }
+  if (state.origin.customLabel && typeof state.origin.customLabel === "object") {
+    return state.origin.customLabel[state.lang] || state.origin.customLabel.ar;
+  }
+  return state.origin.customLabel || PRESET_LOCATIONS.center.label[state.lang];
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const toRad = d => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+function estimateDriveMins(km) {
+  const speedKmh = km < 15 ? 28 : 55;
+  return Math.max(2, Math.round((km / speedKmh) * 60));
+}
+
+function buildMapsRouteUrl(destLat, destLng, destName) {
+  const originParam = `${state.origin.lat.toFixed(5)},${state.origin.lng.toFixed(5)}`;
+  const destParam = `${destLat.toFixed(5)},${destLng.toFixed(5)}`;
+  return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originParam)}&destination=${encodeURIComponent(destParam)}&travelmode=driving&query=${encodeURIComponent(destName)}`;
+}
+
+function buildEmbedMapUrl(lat, lng) {
+  const hl = state.lang === "fr" ? "fr" : state.lang === "en" ? "en" : "ar";
+  return `https://maps.google.com/maps?q=${lat},${lng}&z=14&hl=${hl}&output=embed`;
+}
+
+function applyLanguageUI() {
+  const tr = t();
+  document.documentElement.lang = tr.langAttr;
+  document.documentElement.dir = tr.dir;
+  document.title = tr.appTitle;
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === state.lang);
+  });
+
+  document.getElementById("appTitle").textContent = tr.appTitle;
+  document.getElementById("appSubtitle").textContent = tr.appSubtitle;
+  document.getElementById("weatherPill").textContent = tr.weatherPill;
+  document.getElementById("quickItineraryBtn").textContent = tr.quickItineraryBtn;
+  document.getElementById("toggleOriginBoxBtn").textContent = tr.toggleOriginBoxBtn;
+  document.getElementById("tryGpsBtn").textContent = tr.tryGpsBtn;
+  document.getElementById("customOriginInput").placeholder = tr.customOriginPlaceholder;
+  document.getElementById("saveCustomOriginBtn").textContent = tr.saveCustomOriginBtn;
+  document.getElementById("searchInput").placeholder = tr.searchPlaceholder;
+
+  document.querySelectorAll("#presetChips .preset-chip").forEach(chip => {
+    const k = chip.dataset.preset;
+    if (PRESET_LOCATIONS[k]) chip.textContent = PRESET_LOCATIONS[k].label[state.lang];
+  });
+
+  document.getElementById("moodFilterLabel").textContent = tr.moodFilterLabel;
+  document.getElementById("budgetFilterLabel").textContent = tr.budgetFilterLabel;
+
+  document.querySelectorAll("#moodFilters .filter-chip").forEach(chip => {
+    const mk = chip.dataset.mood;
+    if (tr.moods[mk]) chip.textContent = tr.moods[mk];
+  });
+
+  document.querySelectorAll("#budgetFilters .filter-chip").forEach(chip => {
+    const bk = chip.dataset.budget;
+    if (tr.budgets[bk]) chip.textContent = tr.budgets[bk];
+  });
+
+  document.getElementById("exploreSectionTitle").textContent = tr.exploreSectionTitle;
+  const sortBtn = document.getElementById("sortNearestBtn");
+  sortBtn.textContent = state.sortByNearest ? tr.sortedNearest : tr.sortNearest;
+
+  document.getElementById("mapSectionTitle").textContent = tr.mapSectionTitle;
+  document.getElementById("mapSectionDesc").textContent = tr.mapSectionDesc;
+  document.getElementById("mapDirectRouteLink").textContent = tr.mapDirectRouteLink;
+
+  document.getElementById("itinSectionTitle").textContent = tr.itinSectionTitle;
+  document.getElementById("itinSectionDesc").textContent = tr.itinSectionDesc;
+  document.getElementById("shuffleItineraryBtn").textContent = tr.shuffleItineraryBtn;
+  document.getElementById("fullRouteMapsBtn").textContent = tr.fullRouteMapsBtn;
+  document.getElementById("itinStopsLabel").textContent = tr.itinStopsLabel;
+  document.getElementById("itinDistLabel").textContent = tr.itinDistLabel;
+  document.getElementById("itinCostLabel").textContent = tr.itinCostLabel;
+
+  document.getElementById("favSectionTitle").textContent = tr.favSectionTitle;
+  document.getElementById("favSectionDesc").textContent = tr.favSectionDesc;
+  document.getElementById("clearFavsBtn").textContent = tr.clearFavsBtn;
+
+  document.getElementById("navExploreLabel").textContent = tr.navExploreLabel;
+  document.getElementById("navMapLabel").textContent = tr.navMapLabel;
+  document.getElementById("navItinLabel").textContent = tr.navItinLabel;
+  document.getElementById("navFavLabel").textContent = tr.navFavLabel;
+
+  updateOriginUI();
+  renderPlaces();
+  renderItinerary();
+  renderFavorites();
+  if (document.getElementById("view-map").classList.contains("active")) {
+    initMapView();
+  }
+}
+
+function updateOriginUI() {
+  const tr = t();
+  const dot = document.getElementById("originDot");
+  const txt = document.getElementById("originText");
+  const prefix = state.origin.source === "gps" ? tr.originPrefixGps : tr.originPrefixManual;
+  txt.textContent = `${prefix}: ${getOriginLabel()} (${state.origin.lat.toFixed(4)}, ${state.origin.lng.toFixed(4)})`;
+  dot.classList.toggle("warn", state.origin.source !== "gps");
+}
+
+function setOrigin(lat, lng, opts = {}) {
+  state.origin = {
+    lat: Number(lat),
+    lng: Number(lng),
+    presetKey: opts.presetKey || null,
+    customLabel: opts.customLabel || null,
+    source: opts.source || "manual"
+  };
+  updateOriginUI();
+  renderPlaces();
+  renderItinerary();
+  updateMapView();
+}
+
+function requestGpsLocation() {
+  const tr = t();
+  if (!navigator.geolocation) {
+    showToast(tr.toastNoGpsSupport);
+    return;
+  }
+  showToast(tr.toastGpsChecking);
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      setOrigin(pos.coords.latitude, pos.coords.longitude, {
+        customLabel: { ar: "إحداثيات GPS الحالية", en: "Live GPS Coordinates", fr: "Coordonnées GPS actuelles" },
+        source: "gps"
+      });
+      showToast(tr.toastGpsSuccess);
+    },
+    () => {
+      showToast(tr.toastGpsFallback);
+      document.getElementById("manualOriginBox").classList.add("active");
+    },
+    { enableHighAccuracy: true, timeout: 8000 }
+  );
+}
+
+function saveFavorites() {
+  localStorage.setItem("forja_ain_draham_favs", JSON.stringify(state.favorites));
+  updateBadges();
+}
+
+function toggleFavorite(id) {
+  const tr = t();
+  const idx = state.favorites.indexOf(id);
+  if (idx === -1) {
+    state.favorites.push(id);
+    showToast(tr.toastAddedFav);
+  } else {
+    state.favorites.splice(idx, 1);
+    showToast(tr.toastRemovedFav);
+  }
+  saveFavorites();
+  renderPlaces();
+  renderFavorites();
+}
+
+function updateBadges() {
+  document.getElementById("favBadge").textContent = state.favorites.length;
+  document.getElementById("itinBadge").textContent = state.itinerary.length;
+}
+
+function getFilteredPlaces() {
+  const q = state.search.trim().toLowerCase();
+  let list = PLACES_DATA.filter(p => {
+    const moodOk = state.moodKey === "all" || p.moodKey === state.moodKey;
+    const budgetOk = state.budgetKey === "all" || p.budgetKey === state.budgetKey;
+    const allNames = `${p.name.ar} ${p.name.en} ${p.name.fr} ${p.category.ar} ${p.category.en} ${p.category.fr} ${p.desc.ar} ${p.desc.en} ${p.desc.fr} ${p.searchExtra}`.toLowerCase();
+    const searchOk = !q || allNames.includes(q);
+    return moodOk && budgetOk && searchOk;
+  }).map(p => {
+    const km = haversineKm(state.origin.lat, state.origin.lng, p.lat, p.lng);
+    return { ...p, distKm: km, driveMins: estimateDriveMins(km) };
+  });
+
+  if (state.sortByNearest) {
+    list.sort((a, b) => a.distKm - b.distKm);
+  }
+  return list;
+}
+
+function createPlaceCardHTML(p) {
+  const tr = t();
+  const isFav = state.favorites.includes(p.id);
+  const name = p.name[state.lang] || p.name.ar;
+  const cat = p.category[state.lang] || p.category.ar;
+  const desc = p.desc[state.lang] || p.desc.ar;
+  const moodLabel = tr.moods[p.moodKey] || p.moodKey;
+  const priceLabel = p.priceLabel[state.lang] || p.priceLabel.ar;
+  const duration = p.duration[state.lang] || p.duration.ar;
+  const routeUrl = buildMapsRouteUrl(p.lat, p.lng, name);
+
+  return `
+    <article class="place-card">
+      <div>
+        <div class="card-top">
+          <div class="place-emoji-title">
+            <div class="place-emoji">${p.emoji}</div>
+            <div>
+              <h3 class="place-name">${name}</h3>
+              <div class="place-cat">${cat}</div>
+            </div>
+          </div>
+          <button type="button" class="btn-fav ${isFav ? "saved" : ""}" onclick="toggleFavorite('${p.id}')" title="${isFav ? tr.savedBtn : tr.saveBtn}">
+            ${isFav ? "❤️" : "🤍"}
+          </button>
+        </div>
+
+        <p class="place-desc">${desc}</p>
+
+        <div class="meta-tags">
+          <span class="meta-tag">${moodLabel}</span>
+          <span class="meta-tag budget-tag">${priceLabel}</span>
+          <span class="meta-tag">⏱️ ${duration}</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="distance-bar">
+          <span>📍 ${p.distKm.toFixed(1)} ${tr.kmUnit}</span>
+          <span>🚗 ~${p.driveMins} ${tr.minsUnit}</span>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-details" onclick="openPlaceModal('${p.id}')">${tr.detailsBtn}</button>
+          <a href="${routeUrl}" target="_blank" rel="noopener" class="btn-route">${tr.routeBtn}</a>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderPlaces() {
+  const tr = t();
+  const grid = document.getElementById("placesGrid");
+  const badge = document.getElementById("placesCountBadge");
+  const list = getFilteredPlaces();
+
+  badge.textContent = `${list.length} ${list.length === 1 ? tr.placeSingular : tr.placePlural}`;
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1; text-align:center;">
+      <p style="font-weight:700; margin-bottom:8px;">${tr.noResultsTitle}</p>
+      <button type="button" class="btn-secondary" onclick="resetFilters()">${tr.resetFiltersBtn}</button>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(createPlaceCardHTML).join("");
+}
+
+function resetFilters() {
+  state.moodKey = "all";
+  state.budgetKey = "all";
+  state.search = "";
+  document.getElementById("searchInput").value = "";
+  document.querySelectorAll("#moodFilters .filter-chip").forEach((c, i) => c.classList.toggle("active", i === 0));
+  document.querySelectorAll("#budgetFilters .filter-chip").forEach((c, i) => c.classList.toggle("active", i === 0));
+  renderPlaces();
+}
+
+function openPlaceModal(id) {
+  const tr = t();
+  const p = PLACES_DATA.find(item => item.id === id);
+  if (!p) return;
+  const km = haversineKm(state.origin.lat, state.origin.lng, p.lat, p.lng);
+  const mins = estimateDriveMins(km);
+  const name = p.name[state.lang] || p.name.ar;
+  const cat = p.category[state.lang] || p.category.ar;
+  const desc = p.desc[state.lang] || p.desc.ar;
+  const tip = p.tip[state.lang] || p.tip.ar;
+  const bestTime = p.bestTime[state.lang] || p.bestTime.ar;
+  const moodLabel = tr.moods[p.moodKey] || p.moodKey;
+  const priceLabel = p.priceLabel[state.lang] || p.priceLabel.ar;
+  const duration = p.duration[state.lang] || p.duration.ar;
+  const routeUrl = buildMapsRouteUrl(p.lat, p.lng, name);
+  const isFav = state.favorites.includes(p.id);
+
+  document.getElementById("modalTitle").textContent = `${p.emoji} ${name}`;
+  document.getElementById("modalBody").innerHTML = `
+    <p style="color:var(--muted); font-size:0.86rem; margin-bottom:10px;">${cat} • ${tr.bestTimePrefix}: <strong>${bestTime}</strong></p>
+    <p style="margin-bottom:12px;">${desc}</p>
+
+    <div class="meta-tags">
+      <span class="meta-tag">${moodLabel}</span>
+      <span class="meta-tag budget-tag">${priceLabel}</span>
+      <span class="meta-tag">⏱️ ${duration}</span>
+      <span class="meta-tag">📍 ${km.toFixed(1)} ${tr.kmUnit} (~${mins} ${tr.minsUnit})</span>
+    </div>
+
+    <div class="tip-box">
+      <strong>${tr.tipPrefix}</strong> ${tip}
+    </div>
+
+    <div class="map-frame-box" style="height:210px;">
+      <iframe src="${buildEmbedMapUrl(p.lat, p.lng)}" loading="lazy"></iframe>
+    </div>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+      <a href="${routeUrl}" target="_blank" rel="noopener" class="btn-terracotta" style="flex:1; justify-content:center;">
+        ${tr.startFromHereBtn}
+      </a>
+      <button type="button" class="btn-secondary" onclick="toggleFavorite('${p.id}'); openPlaceModal('${p.id}');">
+        ${isFav ? tr.savedBtn : tr.saveBtn}
+      </button>
+      <button type="button" class="btn-primary" onclick="focusPlaceOnMap('${p.id}'); closeModal();">
+        ${tr.showOnMapTabBtn}
+      </button>
+    </div>
+  `;
+  document.getElementById("detailsModal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("detailsModal").classList.remove("open");
+}
+
+function initMapView() {
+  const select = document.getElementById("mapPlaceSelect");
+  const quickList = document.getElementById("mapQuickList");
+
+  select.innerHTML = PLACES_DATA.map(p => `<option value="${p.id}">${p.emoji} ${p.name[state.lang] || p.name.ar}</option>`).join("");
+  select.value = state.selectedMapId;
+  select.onchange = () => {
+    state.selectedMapId = select.value;
+    updateMapView();
+  };
+
+  quickList.innerHTML = PLACES_DATA.map(p => `
+    <button type="button" class="btn-secondary" style="text-align:inherit;" onclick="focusPlaceOnMap('${p.id}')">
+      ${p.emoji} ${p.name[state.lang] || p.name.ar}
+    </button>
+  `).join("");
+
+  updateMapView();
+}
+
+function focusPlaceOnMap(id) {
+  state.selectedMapId = id;
+  switchView("map");
+  document.getElementById("mapPlaceSelect").value = id;
+  updateMapView();
+}
+
+function updateMapView() {
+  const p = PLACES_DATA.find(item => item.id === state.selectedMapId) || PLACES_DATA[0];
+  const name = p.name[state.lang] || p.name.ar;
+  document.getElementById("mapIframe").src = buildEmbedMapUrl(p.lat, p.lng);
+  document.getElementById("mapDirectRouteLink").href = buildMapsRouteUrl(p.lat, p.lng, name);
+}
+
+function generateItinerary(shuffle = true) {
+  const nonHotelPlaces = PLACES_DATA.filter(p => p.moodKey !== "hotels");
+  const morningPool = nonHotelPlaces.filter(p => p.periods.includes("morning"));
+  const afternoonPool = nonHotelPlaces.filter(p => p.periods.includes("afternoon"));
+  const eveningPool = nonHotelPlaces.filter(p => p.periods.includes("evening"));
+
+  const pick = (pool, excludeIds) => {
+    const candidates = pool.filter(x => !excludeIds.includes(x.id));
+    const source = candidates.length ? candidates : pool;
+    if (!shuffle && state.itinerary.length) return source[0];
+    return source[Math.floor(Math.random() * source.length)];
+  };
+
+  const s1 = pick(morningPool, []);
+  const s2 = pick(afternoonPool, [s1.id]);
+  const s3 = pick(eveningPool, [s1.id, s2.id]);
+
+  state.itinerary = [
+    { periodKey: "morning", place: s1 },
+    { periodKey: "afternoon", place: s2 },
+    { periodKey: "evening", place: s3 }
+  ];
+  updateBadges();
+  renderItinerary();
+}
+
+function swapItineraryStop(index) {
+  const tr = t();
+  const current = state.itinerary[index];
+  if (!current) return;
+  const usedIds = state.itinerary.map(item => item.place.id);
+  const candidates = PLACES_DATA.filter(p => !usedIds.includes(p.id));
+  if (!candidates.length) return;
+  const nextPlace = candidates[Math.floor(Math.random() * candidates.length)];
+  state.itinerary[index] = { ...current, place: nextPlace };
+  renderItinerary();
+  showToast(tr.toastSwappedStop);
+}
+
+function parseMinPrice(priceLabelStr) {
+  if (/مجاني|free|gratuit/i.test(priceLabelStr)) return 0;
+  const match = priceLabelStr.match(/(\d+)/);
+  return match ? Number(match[1]) : 10;
+}
+
+function renderItinerary() {
+  const tr = t();
+  const container = document.getElementById("itineraryContainer");
+  if (!state.itinerary.length) generateItinerary(false);
+
+  let totalKm = 0;
+  let totalMinCost = 0;
+  let prevLat = state.origin.lat;
+  let prevLng = state.origin.lng;
+
+  container.innerHTML = state.itinerary.map((stop, idx) => {
+    const p = stop.place;
+    const name = p.name[state.lang] || p.name.ar;
+    const priceLabel = p.priceLabel[state.lang] || p.priceLabel.ar;
+    const duration = p.duration[state.lang] || p.duration.ar;
+    const periodName = tr.periodNames[stop.periodKey] || stop.periodKey;
+
+    const legKm = haversineKm(prevLat, prevLng, p.lat, p.lng);
+    totalKm += legKm;
+    totalMinCost += parseMinPrice(priceLabel);
+    prevLat = p.lat;
+    prevLng = p.lng;
+
+    const legRoute = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(
+      idx === 0
+        ? `${state.origin.lat.toFixed(5)},${state.origin.lng.toFixed(5)}`
+        : `${state.itinerary[idx - 1].place.lat.toFixed(5)},${state.itinerary[idx - 1].place.lng.toFixed(5)}`
+    )}&destination=${encodeURIComponent(`${p.lat.toFixed(5)},${p.lng.toFixed(5)}`)}&travelmode=driving`;
+
+    return `
+      <div class="itinerary-stop">
+        <div>
+          <span class="stop-period">${periodName}</span>
+          <h4 style="font-size:1rem; font-weight:800;">${p.emoji} ${name}</h4>
+          <p style="font-size:0.84rem; color:var(--muted);">
+            ${priceLabel} • ${duration} • ${tr.stageDist(legKm.toFixed(1))}
+          </p>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" onclick="swapItineraryStop(${idx})">${tr.swapBtn}</button>
+          <a href="${legRoute}" target="_blank" rel="noopener" class="btn-route">${tr.legRouteBtn}</a>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("itinStopsCount").textContent = tr.stopsCount(state.itinerary.length);
+  document.getElementById("itinTotalDist").textContent = `${totalKm.toFixed(1)} ${tr.kmUnit}`;
+  document.getElementById("itinEstCost").textContent = tr.estCost(totalMinCost);
+
+  const waypoints = state.itinerary.slice(0, -1).map(s => `${s.place.lat.toFixed(5)},${s.place.lng.toFixed(5)}`).join("|");
+  const lastPlace = state.itinerary[state.itinerary.length - 1].place;
+  const fullUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(
+    `${state.origin.lat.toFixed(5)},${state.origin.lng.toFixed(5)}`
+  )}&destination=${encodeURIComponent(`${lastPlace.lat.toFixed(5)},${lastPlace.lng.toFixed(5)}`)}&waypoints=${encodeURIComponent(waypoints)}&travelmode=driving`;
+  document.getElementById("fullRouteMapsBtn").href = fullUrl;
+}
+
+function renderFavorites() {
+  const tr = t();
+  const grid = document.getElementById("favoritesGrid");
+  const favPlaces = PLACES_DATA.filter(p => state.favorites.includes(p.id)).map(p => {
+    const km = haversineKm(state.origin.lat, state.origin.lng, p.lat, p.lng);
+    return { ...p, distKm: km, driveMins: estimateDriveMins(km) };
+  });
+
+  if (!favPlaces.length) {
+    grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:18px;">${tr.emptyFavs}</p>`;
+    return;
+  }
+
+  grid.innerHTML = favPlaces.map(createPlaceCardHTML).join("");
+}
+
+function switchView(viewName) {
+  document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+  document.getElementById(`view-${viewName}`).classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === viewName);
+  });
+
+  if (viewName === "map") initMapView();
+  if (viewName === "itinerary") renderItinerary();
+  if (viewName === "favorites") renderFavorites();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* Event Listeners */
+document.querySelectorAll(".lang-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.lang = btn.dataset.lang;
+    applyLanguageUI();
+  });
+});
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchView(btn.dataset.view));
+});
+
+document.getElementById("quickItineraryBtn").addEventListener("click", () => {
+  generateItinerary(true);
+  switchView("itinerary");
+});
+
+document.getElementById("toggleOriginBoxBtn").addEventListener("click", () => {
+  document.getElementById("manualOriginBox").classList.toggle("active");
+});
+
+document.getElementById("tryGpsBtn").addEventListener("click", requestGpsLocation);
+
+document.querySelectorAll("#presetChips .preset-chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    const k = chip.dataset.preset;
+    const preset = PRESET_LOCATIONS[k];
+    if (!preset) return;
+    setOrigin(preset.lat, preset.lng, { presetKey: k, source: "manual" });
+    document.getElementById("manualOriginBox").classList.remove("active");
+    showToast(t().toastOriginSet(preset.label[state.lang]));
+  });
+});
+
+document.getElementById("saveCustomOriginBtn").addEventListener("click", () => {
+  const tr = t();
+  const raw = document.getElementById("customOriginInput").value.trim();
+  if (!raw) {
+    showToast(tr.toastEnterOrigin);
+    return;
+  }
+
+  const coordMatch = raw.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,،\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
+  if (coordMatch) {
+    const lat = parseFloat(coordMatch[1]);
+    const lng = parseFloat(coordMatch[2]);
+    if (lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+      setOrigin(lat, lng, { customLabel: tr.customCoordsLabel, source: "manual" });
+      document.getElementById("manualOriginBox").classList.remove("active");
+      showToast(tr.toastCoordSaved);
+      return;
+    }
+  }
+
+  const lowerRaw = raw.toLowerCase();
+  const matchedKey = Object.keys(CITY_PRESETS).find(k => lowerRaw.includes(k));
+  if (matchedKey) {
+    const c = CITY_PRESETS[matchedKey];
+    setOrigin(c.lat, c.lng, { customLabel: c.label, source: "manual" });
+    document.getElementById("manualOriginBox").classList.remove("active");
+    showToast(tr.toastOriginSet(c.label[state.lang]));
+    return;
+  }
+
+  showToast(tr.toastInvalidOrigin);
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  state.search = e.target.value;
+  renderPlaces();
+});
+
+document.querySelectorAll("#moodFilters .filter-chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll("#moodFilters .filter-chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    state.moodKey = chip.dataset.mood;
+    renderPlaces();
+  });
+});
+
+document.querySelectorAll("#budgetFilters .filter-chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll("#budgetFilters .filter-chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    state.budgetKey = chip.dataset.budget;
+    renderPlaces();
+  });
+});
+
+document.getElementById("sortNearestBtn").addEventListener("click", function () {
+  state.sortByNearest = !state.sortByNearest;
+  this.classList.toggle("active", state.sortByNearest);
+  this.textContent = state.sortByNearest ? t().sortedNearest : t().sortNearest;
+  renderPlaces();
+});
+
+document.getElementById("shuffleItineraryBtn").addEventListener("click", () => {
+  generateItinerary(true);
+  showToast(t().toastNewItin);
+});
+
+document.getElementById("clearFavsBtn").addEventListener("click", () => {
+  state.favorites = [];
+  saveFavorites();
+  renderPlaces();
+  renderFavorites();
+  showToast(t().toastClearedFavs);
+});
+
+document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+document.getElementById("detailsModal").addEventListener("click", e => {
+  if (e.target.id === "detailsModal") closeModal();
+});
+
+/* Initial Boot */
+updateBadges();
+generateItinerary(true);
+applyLanguageUI();
+</script>
+</body>
+</html>
