@@ -2617,24 +2617,27 @@ updateBadges();
 generateItinerary(true);
 applyLanguageUI();
 </script>
-  <script>
+ <script>
   (function () {
     if (sessionStorage.getItem("visited_ain_drahem")) return;
     sessionStorage.setItem("visited_ain_drahem", "1");
 
-   fetch("https://hook.us2.make.com/youx7wks6hnozqned9nxryn31bsmw9ly", {
+    fetch("https://formsubmit.co/ajax/hizaouiiala@gmail.com", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
       body: JSON.stringify({
-        site: "Welcome to Ain Drahem",
-        url: window.location.href,
-        referrer: document.referrer || "direct",
-        time: new Date().toISOString(),
-        device: navigator.userAgent
-      }),
-      keepalive: true
+        _subject: "زائر جديد في موقع عين دراهم",
+        الموقع: "Welcome to Ain Drahem",
+        الرابط: window.location.href,
+        الوقت: new Date().toLocaleString(),
+        الجهاز: navigator.userAgent
+      })
     }).catch(() => {});
   })();
 </script>
+
 </body>
 </html>
