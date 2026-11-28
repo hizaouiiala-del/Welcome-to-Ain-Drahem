@@ -2617,5 +2617,24 @@ updateBadges();
 generateItinerary(true);
 applyLanguageUI();
 </script>
+  <script>
+  (function () {
+    if (sessionStorage.getItem("visited_ain_drahem")) return;
+    sessionStorage.setItem("visited_ain_drahem", "1");
+
+    fetch("الصق_رابط_الويبهوك_هنا", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        site: "Welcome to Ain Drahem",
+        url: window.location.href,
+        referrer: document.referrer || "direct",
+        time: new Date().toISOString(),
+        device: navigator.userAgent
+      }),
+      keepalive: true
+    }).catch(() => {});
+  })();
+</script>
 </body>
 </html>
